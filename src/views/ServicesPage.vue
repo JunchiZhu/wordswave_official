@@ -1,16 +1,34 @@
 <template>
-  <div class="news-page">
+  <div class="services-page">
     <Header :isHover="false" />
-
-    <!-- Hero Section with Cover Image -->
-    <div class="hero-section">
-      <div class="hero-overlay">
-        <h1 class="hero-title">产品定价</h1>
-      </div>
-    </div>
+    <PageIntroHero
+      :badge="t('services.page.badge')"
+      :title="t('services.page.title')"
+      :description="t('services.page.description')"
+    />
 
     <section class="services-content">
       <div class="content-container">
+        <div class="process-section">
+          <div class="section-heading">
+            <span class="section-badge">{{ t('services.process.badge') }}</span>
+            <h2>{{ t('services.process.title') }}</h2>
+            <p>{{ t('services.process.description') }}</p>
+          </div>
+
+          <div class="process-grid">
+            <article
+              v-for="step in processSteps"
+              :key="step.title"
+              class="process-card"
+            >
+              <span class="step-index">{{ step.index }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </article>
+          </div>
+        </div>
+
         <Pricing />
       </div>
     </section>
@@ -22,84 +40,37 @@
 <script>
 import HomeHeader from '@/components/HomeHeader.vue';
 import HomeFooter from '@/components/HomeFooter.vue';
+import PageIntroHero from '@/components/PageIntroHero.vue';
 import Pricing from '@/components/ProductPricing.vue';
 
 export default {
   components: {
     Header: HomeHeader,
     Footer: HomeFooter,
+    PageIntroHero,
     Pricing,
+  },
+  computed: {
+    processSteps() {
+      return this.tm('services.process.steps');
+    },
   },
 };
 </script>
 
 <style scoped>
-.news-page {
+.services-page {
   width: 100%;
-  color: #333333;
+  color: #0f172a;
   background-color: #ffffff;
   overflow-x: hidden;
-}
-
-/* 添加动画关键帧 */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Hero Section */
-.hero-section {
-  position: relative;
-  height: clamp(300px, 60vh, 800px);
-  min-height: 300px;
-  background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: clamp(50px, 10vh, 100px);
-  animation: fadeInUp 1s ease forwards;
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: hidden;
-}
-
-.hero-title {
-  font-size: clamp(3rem, 8vw, 8rem);
-  color: #ffffff;
-  letter-spacing: clamp(0.3rem, 1vw, 1rem);
-  text-transform: uppercase;
-  font-weight: 600;
-  opacity: 0;
-  animation: fadeInUp 1s ease forwards 0.3s;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .services-content {
   background-color: #ffffff;
-  color: #333333;
   width: 100%;
   position: relative;
-  padding: calc(5vw + 50px) 3vw;
-  text-align: center;
+  padding: 0 3vw clamp(84px, 9vw, 120px);
   z-index: 2;
 }
 
@@ -108,30 +79,95 @@ export default {
   margin: 0 auto;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: clamp(2.5rem, 5vw, 5rem);
-    letter-spacing: clamp(0.3rem, 0.5vw, 0.8rem);
-  }
-  
-  .services-content {
-    padding: calc(4vw + 30px) 3vw;
+.process-section {
+  margin-bottom: clamp(56px, 7vw, 86px);
+}
+
+.section-heading {
+  max-width: 780px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #e9f0ff;
+  color: #3e72e8;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  margin: 22px 0 16px;
+  font-size: clamp(3.2rem, 4vw, 4.8rem);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.9vw, 2rem);
+  line-height: 1.8;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.process-card {
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f4f8ff 100%);
+  border: 1px solid #e3ecfb;
+}
+
+.step-index {
+  display: inline-flex;
+  margin-bottom: 18px;
+  font-size: 1.35rem;
+  line-height: 1;
+  font-weight: 800;
+  color: #3e72e8;
+}
+
+.process-card h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 2vw, 2.4rem);
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.process-card p {
+  margin: 0;
+  font-size: clamp(1.42rem, 1.45vw, 1.62rem);
+  line-height: 1.8;
+  color: #64748b;
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: clamp(2rem, 3.5vw, 3.5rem);
-    letter-spacing: clamp(0.2rem, 0.5vw, 0.5rem);
-  }
-  
-  .hero-section {
-    height: clamp(200px, 40vh, 400px);
-  }
-  
+@media (max-width: 768px) {
   .services-content {
-    padding: calc(3vw + 20px) 3vw;
+    padding: 0 18px 72px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

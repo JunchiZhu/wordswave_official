@@ -29,6 +29,3 @@ temp_backup/
 
 # 系统文件
 Thumbs.db
-
-# 联系表单数据文件
-/server/contacts/

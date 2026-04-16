@@ -1,17 +1,13 @@
 <template>
   <section class="about-us-container">
-    <!-- 主要内容区域 -->
     <div class="content-container">
-      <!-- 导航标签 -->
       <div class="tab-navigation">
-        <div class="tab" :class="{ active: activeTab === 'who' }" @click="activeTab = 'who'">公司简介</div>
-        <div class="tab" :class="{ active: activeTab === 'mission' }" @click="activeTab = 'mission'">我们的使命</div>
-        <div class="tab" :class="{ active: activeTab === 'why' }" @click="activeTab = 'why'">为什么选择我们</div>
+        <button type="button" class="tab" :class="{ active: activeTab === 'who' }" @click="activeTab = 'who'">{{ t('company.tabs.who') }}</button>
+        <button type="button" class="tab" :class="{ active: activeTab === 'mission' }" @click="activeTab = 'mission'">{{ t('company.tabs.mission') }}</button>
+        <button type="button" class="tab" :class="{ active: activeTab === 'why' }" @click="activeTab = 'why'">{{ t('company.tabs.why') }}</button>
       </div>
 
-      <!-- 内容区域 -->
       <div class="tab-content">
-        <!-- 公司简介 -->
         <div v-if="activeTab === 'who'" class="content-section company-intro">
           <div class="content-grid">
             <div class="text-content">
@@ -19,77 +15,43 @@
               <h3 class="company-alias">{{ companyInfo.chineseName }} ({{ companyInfo.englishName }})</h3>
               <p class="vision">{{ companyInfo.vision }}</p>
               <p class="description">{{ companyInfo.software }}</p>
+              <div class="company-points">
+                <span v-for="point in companyInfo.points" :key="point">{{ point }}</span>
+              </div>
             </div>
             <div class="image-content">
-              <img src="@/assets/company/office.jpg" alt="公司办公室" />
+              <img src="@/assets/company/office.jpg" :alt="companyInfo.officeAlt" />
             </div>
           </div>
         </div>
 
-        <!-- 我们的使命 - 改进后的布局 -->
         <div v-if="activeTab === 'mission'" class="content-section mission">
-          <!-- 顶部介绍文字 -->
           <div class="mission-intro">
-            <h2 class="section-title">我们的使命</h2>
+            <h2 class="section-title">{{ t('company.mission.title') }}</h2>
             <p class="mission-description">
-              我们致力于通过先进的AI技术，为企业提供智能化的数据决策平台。我们相信数据的力量，相信技术能够改变企业的运营方式，让数据从信息转化为智慧，成为企业决策的核心驱动力。
+              {{ t('company.mission.description') }}
             </p>
           </div>
-          
-          <!-- 交错布局部分 -->
+
           <div class="feature-layout">
-            <!-- 特性块1：左文本右卡片 -->
-            <div class="feature-row">
+            <div
+              v-for="(section, index) in missionSections"
+              :key="section.title"
+              class="feature-row"
+              :class="{ reverse: index % 2 === 1 }"
+            >
               <div class="feature-text">
                 <div class="feature-title">
-                  <h3 class="feature-heading">智能解析</h3>
+                  <h3 class="feature-heading">{{ section.title }}</h3>
                 </div>
                 <p class="feature-summary">
-                  我们的平台打破传统数据孤岛，实现企业内部各种形式数据的无缝连接。从非结构化文档到结构化数据库，所有的信息资源都能被轻松获取和使用。
+                  {{ section.summary }}
                 </p>
               </div>
               <div class="feature-card">
                 <div class="feature-content">
                   <p class="feature-description">
-                    运用AI技术智能解析各类文档，提取关键信息和潜在风险。我们的AI模型经过大量行业数据训练，能够智能识别和理解复杂文档中的关键信息，自动提取重要内容并分析潜在风险。
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 特性块2：左卡片右文本 -->
-            <div class="feature-row reverse">
-              <div class="feature-text">
-                <div class="feature-title">
-                  <h3 class="feature-heading">智能化处理</h3>
-                </div>
-                <p class="feature-summary">
-                  我们的AI模型经过大量行业数据训练，能够理解复杂文档中的关键信息，系统会不断从新数据中学习，持续提升理解能力和处理精度。
-                </p>
-              </div>
-              <div class="feature-card">
-                <div class="feature-content">
-                  <p class="feature-description">
-                    我们的AI模型能够智能识别和理解复杂文档中的关键信息，自动提取重要内容并分析潜在风险。系统会不断从新数据中学习，持续提升理解能力和处理精度。
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 特性块3：左文本右卡片 -->
-            <div class="feature-row">
-              <div class="feature-text">
-                <div class="feature-title">
-                  <h3 class="feature-heading">决策加速</h3>
-                </div>
-                <p class="feature-summary">
-                  通过智能技术将繁琐的数据处理工作自动化，大幅提升企业决策效率。让企业能够更快速地响应市场变化。
-                </p>
-              </div>
-              <div class="feature-card">
-                <div class="feature-content">
-                  <p class="feature-description">
-                    通过智能技术将繁琐的数据处理工作自动化，大幅提升企业决策效率。我们的平台能将原本需要数天甚至数周的文档分析工作缩短至几小时或几分钟，让企业能够更快速地响应市场变化。
+                    {{ section.detail }}
                   </p>
                 </div>
               </div>
@@ -97,37 +59,15 @@
           </div>
         </div>
 
-        <!-- 为什么选择我们 -->
         <div v-if="activeTab === 'why'" class="content-section why-us">
-          <h2 class="section-title">为什么选择我们</h2>
+          <h2 class="section-title">{{ t('company.why.title') }}</h2>
           <div class="advantages-grid">
-            <div class="advantage-card">
+            <div class="advantage-card" v-for="item in whyItems" :key="item.title">
               <div class="advantage-icon">
-                <i class="fas fa-code"></i>
+                <i :class="item.iconClass"></i>
               </div>
-              <h3>先进技术</h3>
-              <p>采用最前沿的自然语言处理和多模态AI技术，持续创新和优化</p>
-            </div>
-            <div class="advantage-card">
-              <div class="advantage-icon">
-                <i class="fas fa-industry"></i>
-              </div>
-              <h3>行业专精</h3>
-              <p>深耕金融、法律、咨询等知识密集型行业，了解行业痛点和需求</p>
-            </div>
-            <div class="advantage-card">
-              <div class="advantage-icon">
-                <i class="fas fa-user-shield"></i>
-              </div>
-              <h3>数据安全</h3>
-              <p>企业级数据安全保障，确保敏感信息不泄露</p>
-            </div>
-            <div class="advantage-card">
-              <div class="advantage-icon">
-                <i class="fas fa-users"></i>
-              </div>
-              <h3>专业团队</h3>
-              <p>由AI专家和行业顾问组成的精英团队，提供全方位支持</p>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
             </div>
           </div>
         </div>
@@ -142,15 +82,19 @@ export default {
   data() {
     return {
       activeTab: 'who',
-      companyInfo: {
-        name: '河南智韵未来科技有限公司',
-        chineseName: '鸿观',
-        englishName: 'WordsWave',
-        vision: '让企业内部的数据可触达，可用，可变为决策的动力！',
-        software: '我们正在打造一款企业级AI驱动的智能文档分析平台，专为金融、法律、咨询等知识密集型行业设计。通过自然语言搜索、多模态数据解析和实时风险评估，帮助企业以数倍于传统方法的效率完成文档分析，快速做出关键决策。我们的目标是让复杂数据处理变得像使用Google和百度搜索一样简单，就像是了解所有企业数据和文档业务的超级员工。'
-      }
     };
-  }
+  },
+  computed: {
+    companyInfo() {
+      return this.tm('company.companyInfo');
+    },
+    missionSections() {
+      return this.tm('company.mission.sections');
+    },
+    whyItems() {
+      return this.tm('company.why.items');
+    },
+  },
 };
 </script>
 
@@ -163,12 +107,10 @@ export default {
   overflow-x: hidden;
 }
 
-/* Content Container */
 .content-container {
   width: 100%;
 }
 
-/* Tab Navigation */
 .tab-navigation {
   display: flex;
   justify-content: center;
@@ -195,6 +137,8 @@ export default {
   color: #666666;
   transition: all 0.3s;
   z-index: 2;
+  border: none;
+  background: transparent;
 }
 
 .tab.active {
@@ -217,7 +161,6 @@ export default {
   color: #2563eb;
 }
 
-/* Content Section */
 .content-section {
   margin-bottom: calc(5vw + 30px);
 }
@@ -254,8 +197,28 @@ export default {
 
 .description {
   font-size: clamp(1.4rem, 2.2vw, 2.2rem);
-  line-height: 1.6;
+  line-height: 1.75;
   color: #4b5563;
+}
+
+.company-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.company-points span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 1.35rem;
+  font-weight: 700;
 }
 
 .image-content img {
@@ -264,7 +227,6 @@ export default {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* 任务部分样式 */
 .mission-intro {
   margin-bottom: calc(4vw + 30px);
   text-align: center;
@@ -278,7 +240,6 @@ export default {
   margin: 0 auto;
 }
 
-/* 新的交错布局样式 */
 .feature-layout {
   display: flex;
   flex-direction: column;
@@ -372,10 +333,9 @@ export default {
   line-height: 1.6;
   color: #4b5563;
   margin: 0;
-  text-align:left;
+  text-align: left;
 }
 
-/* Why Us Section */
 .advantages-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -428,7 +388,6 @@ export default {
   font-size: clamp(1.3rem, 2vw, 2rem);
 }
 
-/* 修改响应式设计 */
 @media (max-width: 1024px) {
   .feature-title::before {
     left: -40px;
@@ -440,136 +399,83 @@ export default {
   .content-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .tab {
     padding: calc(0.8vw + 7px) calc(1.2vw + 10px);
     font-size: clamp(1.4rem, 1.8vw, 1.8rem);
   }
-  
+
   .section-title {
     font-size: clamp(2.4rem, 3.6vw, 3.6rem);
   }
-  
+
   .company-alias {
     font-size: clamp(1.8rem, 2.6vw, 2.6rem);
   }
-  
+
   .vision {
     font-size: clamp(1.6rem, 2.4vw, 2.4rem);
   }
-  
+
   .description {
     font-size: clamp(1.3rem, 2vw, 2rem);
   }
-  
+
   .advantages-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .image-content {
     order: -1;
   }
-  
+
   .mission-description {
     font-size: clamp(1.3rem, 2vw, 2rem);
   }
-  
+
   .feature-row {
     display: flex;
     flex-direction: column;
     gap: calc(1.5vw + 15px);
   }
-  
+
   .feature-row.reverse {
     direction: ltr;
   }
-  
+
   .feature-text {
     text-align: center;
     order: 1;
   }
-  
+
   .feature-card {
     order: 2;
   }
-  
+
   .feature-title {
     display: block;
     margin-bottom: calc(1vw + 10px);
   }
-  
+
   .feature-title::before {
     display: none;
   }
-  
+
   .feature-heading {
     font-size: clamp(2rem, 2.8vw, 2.8rem);
   }
-  
+
   .feature-summary {
     font-size: clamp(1.2rem, 1.8vw, 1.8rem);
     margin-bottom: calc(1.5vw + 15px);
   }
-  
+
   .feature-content {
     padding: calc(1.5vw + 15px);
   }
-  
+
   .feature-description {
     font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  }
-}
-
-@media (max-width: 480px) {
-  .tab-navigation {
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: calc(2vw + 15px);
-  }
-  
-  .tab {
-    width: 100%;
-    text-align: left;
-    padding: calc(0.6vw + 6px) calc(1vw + 5px);
-    font-size: clamp(1.2rem, 1.6vw, 1.6rem);
-  }
-  
-  .section-title {
-    font-size: clamp(2rem, 2.8vw, 2.8rem);
-    margin-bottom: calc(1.5vw + 10px);
-  }
-  
-  .company-alias {
-    font-size: clamp(1.6rem, 2.2vw, 2.2rem);
-  }
-  
-  .vision {
-    font-size: clamp(1.4rem, 2vw, 2rem);
-  }
-  
-  .description {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
-  .feature-heading {
-    font-size: clamp(1.8rem, 2.4vw, 2.4rem);
-  }
-  
-  .feature-summary, 
-  .feature-description {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
-  .advantage-card {
-    padding: calc(1.5vw + 15px);
-  }
-  
-  .advantage-card h3 {
-    font-size: clamp(1.6rem, 2.2vw, 2.2rem);
-  }
-  
-  .advantage-card p {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
   }
 }
 </style>

@@ -1,14 +1,22 @@
 <template>
-  <section class="contact-container">
-    <!-- 主要内容区域 -->
-    <div class="content-container">
-      <h2 class="section-title">联系我们</h2>
-      <p class="section-description">
-        有任何疑问或合作需求？欢迎联系我们，我们将尽快回复您的信息！
-      </p>
+  <section class="contact-wrapper">
+    <div class="demo-banner">
+      <div class="demo-banner-inner">
+        <h2 class="demo-title">{{ t('contact.banner.title') }}</h2>
+        <p class="demo-subtitle">{{ t('contact.banner.subtitle') }}</p>
+        <button type="button" class="demo-button" @click="scrollToForm">
+          {{ t('contact.banner.button') }}
+        </button>
+      </div>
+    </div>
 
-      <!-- 通知区域 -->
-      <div class="notification" :class="{ show: showNotification, success: notificationSuccess, error: !notificationSuccess }">
+    <div class="contact-body">
+      <div
+        class="notification"
+        role="status"
+        aria-live="polite"
+        :class="{ show: showNotification, success: notificationSuccess, error: !notificationSuccess }"
+      >
         <div class="notification-content">
           <div class="notification-icon">
             <i :class="notificationSuccess ? 'fas fa-check-circle' : 'fas fa-times-circle'"></i>
@@ -17,79 +25,116 @@
             <h4>{{ notificationTitle }}</h4>
             <p>{{ notificationMessage }}</p>
           </div>
-          <button class="notification-close" @click="closeNotification">
+          <button
+            type="button"
+            class="notification-close"
+            :aria-label="t('common.close')"
+            @click="closeNotification"
+          >
             <i class="fas fa-times"></i>
           </button>
         </div>
       </div>
 
-      <!-- 联系信息和表单区域 -->
-      <div class="contact-main">
-        <!-- 联系方式信息 -->
+      <div class="contact-grid">
         <div class="contact-info">
-          <div class="info-card">
-            <div class="info-icon">
-              <i class="fas fa-map-marker-alt"></i>
-            </div>
-            <h3>公司地址</h3>
-            <p>北京市海淀区</p>
-          </div>
+          <span class="contact-badge">{{ t('contact.info.badge') }}</span>
+          <h3 class="contact-title">{{ t('contact.info.title') }}</h3>
+          <p class="contact-description">{{ t('contact.info.description') }}</p>
+          <p class="contact-note">{{ t('contact.info.note') }}</p>
 
-          <div class="info-card">
-            <div class="info-icon">
-              <i class="fas fa-envelope"></i>
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-copy">
+                <h4>{{ t('contact.info.addressLabel') }}</h4>
+                <p>{{ t('contact.info.addressValue') }}</p>
+              </div>
             </div>
-            <h3>电子邮箱</h3>
-            <p><a href="mailto:contact@wordswave.com">contact@wordswave.com</a></p>
-          </div>
 
-          <div class="info-card">
-            <div class="info-icon">
-              <i class="fas fa-phone-alt"></i>
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div class="info-copy">
+                <h4>{{ t('contact.info.emailLabel') }}</h4>
+                <p><a href="mailto:ywt000818@gmail.com">ywt000818@gmail.com</a></p>
+              </div>
             </div>
-            <h3>联系电话</h3>
-            <p><a href="tel:+8613812345678">+86 138-1234-5678</a></p>
-          </div>
 
-          <!-- 公司地图 -->
-          <div class="map-container">
-            <iframe 
-              src="https://map.baidu.com/poi/%E6%B5%B7%E6%B7%80%E5%8C%BA/@12949579.835,4838523.13,16z?uid=b83c312e94ef3bce7d7f6a3d&ugc_type=3&ugc_ver=1&device_ratio=2&wd=%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA&da_src=shareurl"
-              frameborder="0"
-              scrolling="no"
-              allowfullscreen
-            ></iframe>
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-copy">
+                <h4>{{ t('contact.info.phoneLabel') }}</h4>
+                <p><a href="tel:13837162619">13837162619</a></p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 联系表单 -->
-        <div class="contact-form" id="contact-form">
-          <div class="form-header">
-            <h3>给我们留言</h3>
-            <p>我们期待听到您的声音，请填写下面的表单与我们取得联系。</p>
-          </div>
-          <form ref="contactForm" @submit.prevent="sendEmail">
-            <div class="form-group">
-              <label for="name">您的姓名：</label>
-              <input type="text" id="name" name="user_name" v-model="form.name" required />
+        <div class="contact-form-card" id="contact-form">
+          <form @submit.prevent="sendEmail">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">{{ t('contact.form.name') }}</label>
+                <input
+                  id="name"
+                  v-model="form.name"
+                  type="text"
+                  :placeholder="t('contact.form.namePlaceholder')"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="company">{{ t('contact.form.company') }}</label>
+                <input
+                  id="company"
+                  v-model="form.company"
+                  type="text"
+                  :placeholder="t('contact.form.companyPlaceholder')"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">{{ t('contact.form.email') }}</label>
+                <input
+                  id="email"
+                  v-model="form.email"
+                  type="email"
+                  :placeholder="t('contact.form.emailPlaceholder')"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="industry">{{ t('contact.form.industry') }}</label>
+                <select id="industry" v-model="form.industry" required>
+                  <option disabled value="">{{ t('contact.form.industryPlaceholder') }}</option>
+                  <option
+                    v-for="industry in industryOptions"
+                    :key="industry.value"
+                    :value="industry.value"
+                  >
+                    {{ industry.label }}
+                  </option>
+                </select>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label for="email">您的邮箱：</label>
-              <input type="email" id="email" name="user_email" v-model="form.email" required />
+            <div class="form-group full-width">
+              <label for="message">{{ t('contact.form.message') }}</label>
+              <textarea
+                id="message"
+                v-model="form.message"
+                rows="5"
+                :placeholder="t('contact.form.messagePlaceholder')"
+                required
+              ></textarea>
             </div>
 
-            <div class="form-group">
-              <label for="phone">您的电话号码：</label>
-              <input type="tel" id="phone" name="user_phone" v-model="form.phone" required />
-            </div>
-
-            <div class="form-group">
-              <label for="message">您的需求：</label>
-              <textarea id="message" name="message" v-model="form.message" rows="4" required></textarea>
-            </div>
-
-            <button type="submit" :disabled="isLoading">提交信息</button>
+            <button type="submit" class="submit-button" :disabled="isLoading">
+              {{ isLoading ? t('contact.form.submitLoading') : t('contact.form.submitIdle') }}
+            </button>
           </form>
         </div>
       </div>
@@ -98,528 +143,469 @@
 </template>
 
 <script>
+const INITIAL_FORM = Object.freeze({
+  name: '',
+  company: '',
+  email: '',
+  industry: '',
+  message: '',
+});
 
 export default {
-  name: "ContactHero",
+  name: 'ContactHero',
   data() {
     return {
-      form: {
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
-      },
+      form: { ...INITIAL_FORM },
       isLoading: false,
       showNotification: false,
       notificationSuccess: true,
-      notificationTitle: "",
-      notificationMessage: "",
+      notificationTitle: '',
+      notificationMessage: '',
     };
   },
+  computed: {
+    industryOptions() {
+      return this.tm('contact.form.industries');
+    },
+    selectedIndustryLabel() {
+      const selected = this.industryOptions.find((item) => item.value === this.form.industry);
+      return selected?.label || this.form.industry;
+    },
+  },
+  mounted() {
+    if (this.$route?.query?.section === 'contact-form') {
+      this.$nextTick(() => {
+        this.scrollToForm();
+      });
+    }
+  },
   methods: {
+    resetForm() {
+      this.form = { ...INITIAL_FORM };
+    },
+    scrollToForm() {
+      const target = document.getElementById('contact-form');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    },
     async sendEmail() {
       try {
         this.isLoading = true;
-        
-        // 使用后端API提交表单
-        const response = await fetch('/api/send-email', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(this.form)
-        });
-        
-        const result = await response.json();
-        
-        if (result.success) {
-          // 滚动到页面顶部后再显示通知
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          
-          // 延迟显示通知，等待页面滚动完成
-          setTimeout(() => {
-            this.showSuccessNotification(`谢谢您的留言，${this.form.name}！`, '我们会尽快与您联系，感谢您对我们的关注。');
-          }, 500);
-          
-          // 清空表单
-          this.form.name = "";
-          this.form.email = "";
-          this.form.phone = "";
-          this.form.message = "";
-        } else {
-          // 显示错误通知
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          setTimeout(() => {
-            this.showErrorNotification('提交失败', result.message || '请稍后再试，或通过其他联系方式与我们联系。');
-          }, 500);
-        }
-      } catch (error) {
-        console.error("提交表单错误:", error);
-        // 显示错误通知
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        const subject = `${this.t('contact.mail.subjectPrefix')}: ${this.form.company} / ${this.form.name}`;
+        const body = [
+          `${this.t('contact.mail.fieldLabels.name')}: ${this.form.name}`,
+          `${this.t('contact.mail.fieldLabels.company')}: ${this.form.company}`,
+          `${this.t('contact.mail.fieldLabels.email')}: ${this.form.email}`,
+          `${this.t('contact.mail.fieldLabels.industry')}: ${this.selectedIndustryLabel}`,
+          '',
+          `${this.t('contact.mail.fieldLabels.message')}:`,
+          this.form.message,
+        ].join('\n');
+
+        const mailtoLink = `mailto:ywt000818@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailtoLink;
+
         setTimeout(() => {
-          this.showErrorNotification('提交失败', '发生了未知错误，请稍后再试或通过其他方式联系我们。');
-        }, 500);
+          this.showSuccessNotification(
+            this.t('contact.notifications.successTitle'),
+            this.t('contact.notifications.successMessage')
+          );
+        }, 300);
+
+        this.resetForm();
+      } catch (error) {
+        setTimeout(() => {
+          this.showErrorNotification(
+            this.t('contact.notifications.errorTitle'),
+            this.t('contact.notifications.errorMessage')
+          );
+        }, 300);
       } finally {
         this.isLoading = false;
       }
     },
-    
-    // 显示成功通知
     showSuccessNotification(title, message) {
       this.notificationTitle = title;
       this.notificationMessage = message;
       this.notificationSuccess = true;
       this.showNotification = true;
-      
-      // 8秒后自动关闭
+
       setTimeout(() => {
         this.closeNotification();
       }, 8000);
     },
-    
-    // 显示错误通知
     showErrorNotification(title, message) {
       this.notificationTitle = title;
       this.notificationMessage = message;
       this.notificationSuccess = false;
       this.showNotification = true;
-      
-      // 8秒后自动关闭
+
       setTimeout(() => {
         this.closeNotification();
       }, 8000);
     },
-    
-    // 关闭通知
     closeNotification() {
       this.showNotification = false;
-    }
+    },
   },
 };
 </script>
 
 <style scoped>
-/* 主容器 */
-.contact-container {
+.contact-wrapper {
   width: 100%;
-  max-width: 100%;
-  color: #333333;
-  background-color: #ffffff;
+  background: #ffffff;
+  color: #0f172a;
 }
 
-/* 内容区域 */
-.content-container {
-  width: 100%;
+.demo-banner {
+  background: #182235;
+  padding: clamp(72px, 9vw, 108px) 24px;
 }
 
-.section-title {
-  font-size: clamp(2.8rem, 4.4vw, 4.4rem);
+.demo-banner-inner {
+  max-width: 980px;
+  margin: 0 auto;
   text-align: center;
-  margin-bottom: calc(1vw + 10px);
-  color: #1f2937;
 }
 
-.section-description {
-  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
-  text-align: center;
-  color: #4b5563;
-  max-width: min(90vw, 800px);
-  margin: 0 auto calc(3vw + 30px);
-  line-height: 1.6;
+.demo-title {
+  margin: 0 0 18px;
+  font-size: clamp(3.8rem, 5vw, 5.8rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #ffffff;
 }
 
-/* 联系信息和表单区域 */
-.contact-main {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: calc(3vw + 30px);
-}
-
-/* 联系信息样式 */
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: calc(1.5vw + 15px);
-}
-
-.info-card {
-  background-color: #ffffff;
-  padding: calc(1.5vw + 15px);
-  border-radius: clamp(8px, 1vw, 12px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  text-align: center;
-  transition: transform 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-}
-
-.info-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #2563eb, #0891b2);
-}
-
-.info-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.1);
-}
-
-.info-icon {
-  font-size: clamp(2rem, 3vw, 3rem);
-  color: #2563eb;
-  margin-bottom: calc(1vw + 10px);
-}
-
-.info-card h3 {
-  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
-  color: #1f2937;
-  margin-bottom: calc(0.8vw + 7px);
-}
-
-.info-card p {
-  font-size: clamp(1.3rem, 2vw, 2rem);
-  color: #4b5563;
-}
-
-.info-card a {
-  color: #4b5563;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.info-card a:hover {
-  color: #2563eb;
-}
-
-/* 地图容器 */
-.map-container {
-  border-radius: clamp(8px, 1vw, 12px);
-  overflow: hidden;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  height: clamp(250px, 30vh, 300px);
-  border: 1px solid #e5e7eb;
-}
-
-.map-container iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* 表单样式 */
-.contact-form {
-  background-color: #ffffff;
-  padding: calc(2vw + 20px);
-  border-radius: clamp(8px, 1vw, 12px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-}
-
-.contact-form::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #2563eb, #0891b2);
-}
-
-.form-header {
-  text-align: center;
-  margin-bottom: calc(1.5vw + 15px);
-}
-
-.form-header h3 {
-  font-size: clamp(2rem, 3vw, 3rem);
-  color: #1f2937;
-  margin-bottom: calc(0.8vw + 7px);
-}
-
-.form-header p {
-  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  color: #4b5563;
-}
-
-.form-group {
-  text-align: left;
-  margin-bottom: calc(1.2vw + 12px);
-}
-
-label {
-  display: block;
-  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  color: #4b5563;
-  margin-bottom: calc(0.5vw + 5px);
-}
-
-input,
-textarea {
-  width: 100%;
-  padding: calc(0.8vw + 7px);
-  background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: clamp(5px, 0.8vw, 8px);
-  color: #1f2937;
-  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-input:focus,
-textarea:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
-  outline: none;
-}
-
-button {
-  background: linear-gradient(90deg, #2563eb, #0891b2);
-  color: white;
-  border: none;
-  padding: calc(0.8vw + 7px) calc(1.5vw + 15px);
-  font-size: clamp(1.3rem, 2vw, 2rem);
-  border-radius: clamp(6px, 0.8vw, 8px);
-  cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
+.demo-subtitle {
+  margin: 0 auto 32px;
+  max-width: 760px;
+  font-size: clamp(1.7rem, 2vw, 2.2rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.62);
   font-weight: 600;
-  width: 100%;
 }
 
-button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+.demo-button {
+  min-width: 138px;
+  height: 56px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #3e72e8;
+  font-size: 1.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
 
-/* 通知样式 */
+.demo-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(39, 93, 211, 0.18);
+}
+
+.contact-body {
+  position: relative;
+  padding: clamp(64px, 8vw, 96px) 0 0;
+}
+
 .notification {
   position: fixed;
-  top: 100px;
-  left: 50%;
-  transform: translateX(120%) translateY(-50px) translateX(-50%);
-  width: 500px;
-  max-width: 90vw;
-  background-color: white;
-  border-radius: clamp(8px, 1vw, 10px);
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  top: 108px;
+  right: 24px;
+  z-index: 1200;
+  width: min(420px, calc(100vw - 32px));
   opacity: 0;
-  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.4s ease;
-  z-index: 1000;
-  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
 }
 
 .notification.show {
-  transform: translateX(-50%) translateY(0);
   opacity: 1;
-  animation: notification-pulse 2s infinite;
-}
-
-@keyframes notification-pulse {
-  0% {
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
-  }
-  50% {
-    box-shadow: 0 15px 70px rgba(37, 99, 235, 0.4);
-  }
-  100% {
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
-  }
-}
-
-.notification::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 100%;
-}
-
-.notification.success::before {
-  background: linear-gradient(to bottom, #4ade80, #10b981);
-}
-
-.notification.error::before {
-  background: linear-gradient(to bottom, #ef4444, #b91c1c);
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .notification-content {
   display: flex;
-  align-items: center;
-  padding: calc(1.5vw + 15px);
-}
-
-.notification-icon {
-  margin-right: calc(1.2vw + 10px);
-  font-size: clamp(2.2rem, 3.2vw, 3.2rem);
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 18px 18px 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 .notification.success .notification-icon {
-  color: #10b981;
+  color: #22c55e;
 }
 
 .notification.error .notification-icon {
   color: #ef4444;
 }
 
+.notification-icon {
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
 .notification-message {
-  flex-grow: 1;
+  flex: 1;
 }
 
 .notification-message h4 {
-  margin: 0 0 calc(0.5vw + 5px) 0;
-  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
-  color: #1f2937;
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .notification-message p {
   margin: 0;
-  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  color: #6b7280;
+  font-size: 1.35rem;
+  line-height: 1.65;
+  color: #64748b;
 }
 
 .notification-close {
-  background: none;
   border: none;
-  color: #9ca3af;
-  font-size: clamp(1.4rem, 2vw, 2rem);
+  background: transparent;
+  color: #64748b;
   cursor: pointer;
-  padding: 8px;
-  margin-left: calc(0.8vw + 8px);
-  transition: color 0.3s;
-  width: auto;
-  height: auto;
+  font-size: 1.6rem;
+  padding: 2px;
 }
 
-.notification-close:hover {
-  color: #4b5563;
-  transform: none;
-  box-shadow: none;
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
 }
 
-/* Responsive Design */
+.contact-info {
+  padding-top: 6px;
+}
+
+.contact-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #e8f0ff;
+  color: #3b82f6;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.contact-title {
+  margin: 24px 0 14px;
+  font-size: clamp(2.9rem, 4vw, 4.2rem);
+  line-height: 1.16;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.contact-description {
+  margin: 0 0 10px;
+  font-size: 1.65rem;
+  line-height: 1.85;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.contact-note {
+  margin: 0 0 30px;
+  font-size: 1.45rem;
+  line-height: 1.75;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.info-list {
+  display: grid;
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dbeafe 0%, #e2e8f0 100%);
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.info-copy h4 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.info-copy p,
+.info-copy a {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.8;
+  color: #64748b;
+  text-decoration: none;
+}
+
+.info-copy a:hover {
+  color: #3b82f6;
+}
+
+.contact-form-card {
+  border-radius: 28px;
+  background: #f5f7fb;
+  padding: clamp(26px, 4vw, 34px);
+  box-shadow: 0 24px 58px rgba(15, 23, 42, 0.08);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group.full-width {
+  margin-top: 22px;
+}
+
+.form-group label {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 0 16px;
+  font-size: 1.5rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group input,
+.form-group select {
+  height: 52px;
+}
+
+.form-group textarea {
+  min-height: 160px;
+  padding-top: 14px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(62, 114, 232, 0.7);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.submit-button {
+  width: 100%;
+  height: 56px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #3362e8 0%, #6a40ef 100%);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(58, 95, 229, 0.2);
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.85;
+}
+
 @media (max-width: 1024px) {
-  .contact-main {
-    gap: calc(2vw + 20px);
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-card {
+    order: 2;
   }
 }
 
 @media (max-width: 768px) {
-  .contact-main {
-    grid-template-columns: 1fr;
-    gap: calc(2vw + 20px);
+  .demo-banner {
+    padding: 60px 18px;
   }
-  
-  .section-title {
-    font-size: clamp(2.4rem, 3.6vw, 3.6rem);
-  }
-  
-  .section-description {
-    font-size: clamp(1.3rem, 2vw, 2rem);
-    margin-bottom: calc(2vw + 20px);
-  }
-  
-  .contact-info {
-    gap: calc(1vw + 10px);
-  }
-  
-  .info-card {
-    padding: calc(1.2vw + 12px);
-  }
-  
-  .info-icon {
-    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
-    margin-bottom: calc(0.8vw + 7px);
-  }
-  
-  .info-card h3 {
-    font-size: clamp(1.4rem, 2vw, 2rem);
-    margin-bottom: calc(0.5vw + 5px);
-  }
-  
-  .info-card p {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
-  .form-header h3 {
-    font-size: clamp(1.8rem, 2.4vw, 2.4rem);
-  }
-  
-  .form-header p {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
-  .contact-form {
-    padding: calc(1.5vw + 15px);
-  }
-  
-  label {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
-  input,
-  textarea {
-    padding: calc(0.6vw + 6px);
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
-  button {
-    padding: calc(0.6vw + 6px) calc(1.2vw + 10px);
-    font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  }
-}
 
-@media (max-width: 480px) {
-  .section-title {
-    font-size: clamp(2rem, 3vw, 3rem);
+  .demo-title {
+    font-size: clamp(3rem, 9vw, 4.1rem);
   }
-  
-  .section-description {
-    font-size: clamp(1.1rem, 1.8vw, 1.8rem);
+
+  .demo-subtitle {
+    font-size: 1.55rem;
+    line-height: 1.7;
   }
-  
-  .contact-form {
-    padding: calc(1.2vw + 12px) calc(1vw + 5px);
+
+  .contact-body {
+    padding-top: 46px;
   }
-  
-  .form-header h3 {
-    font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+
+  .contact-title {
+    font-size: clamp(2.6rem, 7vw, 3.4rem);
   }
-  
-  .form-header p {
-    font-size: clamp(1rem, 1.6vw, 1.6rem);
+
+  .form-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .form-group {
-    margin-bottom: calc(1vw + 10px);
-  }
-  
-  label {
-    font-size: clamp(1rem, 1.6vw, 1.6rem);
-  }
-  
-  input,
-  textarea {
-    padding: calc(0.5vw + 5px);
-    font-size: clamp(1rem, 1.6vw, 1.6rem);
-  }
-  
-  button {
-    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  }
-  
+
   .notification {
-    width: calc(100% - 40px);
-    max-width: none;
-    top: 10px;
-    right: 20px;
+    top: 92px;
+    right: 12px;
+    left: 12px;
+    width: auto;
   }
 }
 </style>

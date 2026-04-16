@@ -3,30 +3,37 @@
       class="footer"
       :style="{ top: `${Math.max(heroHeight - scrollY, 0)}px` }"
   >
-    <div class="full-width-divider"></div>
-
     <div class="footer-content">
-      <div class="footer-main">
-        <!-- 左侧链接 -->
-        <div class="footer-links">
-          <a href="#">开发使用</a>
-          <a href="#">隐私政策</a>
-          <a href="#">使用条款</a>
-          <a href="#">法律声明</a>
-          <a href="#">声明</a>
+      <div class="footer-brand">
+        <h2>WordsWave</h2>
+        <p>{{ t('footer.brandDescription') }}</p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h3>{{ t('footer.navigationTitle') }}</h3>
+          <router-link to="/software">{{ t('nav.software') }}</router-link>
+          <router-link to="/industry">{{ t('nav.industry') }}</router-link>
+          <router-link to="/services">{{ t('nav.services') }}</router-link>
+          <router-link to="/company">{{ t('nav.company') }}</router-link>
         </div>
 
-        <!-- 中间版权信息 -->
-        <div class="footer-copyright">
-          <p>© 2025 wordswave. Inc. 版权所有。</p>
+        <div class="footer-column">
+          <h3>{{ t('footer.contactTitle') }}</h3>
+          <a href="mailto:ywt000818@gmail.com">ywt000818@gmail.com</a>
+          <a href="tel:13837162619">13837162619</a>
+          <p>{{ t('footer.address') }}</p>
         </div>
 
-        <!-- 右侧社交媒体链接 -->
-        <div class="social-links">
-          <a href="#" class="social-icon">领英</a>
-          <a href="#" class="social-icon">推特</a>
-          <a href="#" class="social-icon">GitHub</a>
+        <div class="footer-column">
+          <h3>{{ t('footer.nextTitle') }}</h3>
+          <router-link to="/contact">{{ t('nav.contact') }}</router-link>
+          <router-link to="/contact?section=contact-form">{{ t('footer.submitRequest') }}</router-link>
         </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>{{ t('footer.copyright') }}</p>
       </div>
     </div>
   </footer>
@@ -37,118 +44,107 @@ export default {
   name: 'FooterSection',
   props: {
     scrollY: Number,
-    heroHeight: Number
+    heroHeight: Number,
   },
 };
 </script>
 
 <style scoped>
 .footer {
-  background: linear-gradient(180deg, #f8fafc, #ffffff);
-  color: #1f2937;
+  background: #0f172a;
+  color: #e2e8f0;
   box-sizing: border-box;
   z-index: 2;
   position: relative;
   width: 100%;
-  padding: 0;
+  padding: 0 24px;
 }
 
 .footer-content {
-  width: 100%;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 1rem 0;
+  padding: 56px 0 28px;
 }
 
-.full-width-divider {
-  height: 1px;
-  background-color: #e5e7eb;
-  width: 100%;
+.footer-brand {
+  max-width: 540px;
+  margin-bottom: 36px;
+}
+
+.footer-brand h2 {
+  margin: 0 0 14px;
+  font-size: clamp(2.2rem, 2.8vw, 3rem);
+  color: #ffffff;
+}
+
+.footer-brand p {
   margin: 0;
+  font-size: clamp(1.45rem, 1.55vw, 1.7rem);
+  line-height: 1.8;
+  color: #94a3b8;
+  font-weight: 600;
 }
 
-.footer-main {
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 28px 0 34px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.footer-column {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 0.5rem 3vw;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(10px, 1.5vw, 24px);
+.footer-column h3 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  color: #f8fafc;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
-.footer-links a {
-  color: #4b5563;
-  text-decoration: none;
-  font-size: clamp(0.8rem, 1.2vw, 1.2rem);
-  transition: color 0.2s ease;
-  white-space: nowrap;
-}
-
-.footer-links a:hover {
-  color: #3b82f6;
-}
-
-.footer-copyright {
-  text-align: center;
-  color: #6b7280;
-  font-size: clamp(0.8rem, 1.2vw, 1.2rem);
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.footer-copyright p {
+.footer-column a,
+.footer-column p {
   margin: 0;
-}
-
-.social-links {
-  display: flex;
-  gap: clamp(10px, 1.5vw, 24px);
-}
-
-.social-links a {
-  color: #4b5563;
+  color: #94a3b8;
   text-decoration: none;
-  font-size: clamp(0.8rem, 1.2vw, 1.2rem);
+  font-size: clamp(1.35rem, 1.45vw, 1.55rem);
+  line-height: 1.8;
   transition: color 0.2s ease;
 }
 
-.social-links a:hover {
-  color: #3b82f6;
+.footer-column a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: #64748b;
 }
 
 @media (max-width: 768px) {
-  .footer-main {
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 3vw;
+  .footer {
+    padding: 0 18px;
   }
-  
-  .footer-links, .social-links {
-    justify-content: center;
-    width: 100%;
-  }
-  
-  .footer-copyright {
-    position: static;
-    transform: none;
-    margin: 0.5rem 0;
-  }
-}
 
-@media (max-width: 480px) {
-  .footer-links {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
+  .footer-content {
+    padding: 48px 0 24px;
   }
-  
-  .social-links {
-    gap: 1rem;
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 </style>

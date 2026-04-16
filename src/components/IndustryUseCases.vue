@@ -1,198 +1,92 @@
 <template>
   <section class="industry-use-cases">
-    <!-- 内容导航 -->
     <div class="tab-navigation">
-      <div class="tab" :class="{ active: activeTab === 'cases' }" @click="activeTab = 'cases'">行业案例</div>
-      <div class="tab" :class="{ active: activeTab === 'advantages' }" @click="activeTab = 'advantages'">我们的优势</div>
-      <div class="tab" :class="{ active: activeTab === 'comparison' }" @click="activeTab = 'comparison'">对比分析</div>
+      <button type="button" class="tab" :class="{ active: activeTab === 'cases' }" @click="activeTab = 'cases'">{{ t('industry.tabs.cases') }}</button>
+      <button type="button" class="tab" :class="{ active: activeTab === 'advantages' }" @click="activeTab = 'advantages'">{{ t('industry.tabs.advantages') }}</button>
+      <button type="button" class="tab" :class="{ active: activeTab === 'comparison' }" @click="activeTab = 'comparison'">{{ t('industry.tabs.comparison') }}</button>
     </div>
 
-    <!-- 内容区域 -->
     <div class="tab-content">
-      <!-- 用户案例 -->
       <div v-if="activeTab === 'cases'" class="content-section">
         <div class="section-intro">
-          <h2 class="section-title">行业案例</h2>
+          <h2 class="section-title">{{ t('industry.cases.title') }}</h2>
           <p class="section-description">
-            我们的技术方案已在多个行业领域得到广泛应用，通过深度定制化的解决方案解决各行业痛点问题，提升业务效率和智能化水平。
+            {{ t('industry.cases.description') }}
           </p>
         </div>
 
         <div class="case-container">
-          <div class="case-card">
+          <div class="case-card" v-for="caseItem in caseItems" :key="caseItem.title">
             <div class="case-header">
               <div class="case-icon">
-                <i class="fas fa-balance-scale"></i>
+                <i :class="caseItem.iconClass"></i>
               </div>
-              <h3 class="case-title">法律场景</h3>
+              <h3 class="case-title">{{ caseItem.title }}</h3>
             </div>
-            <p class="case-industry"><strong>行业：</strong>法律行业（律师事务所、企业法务、法律顾问）</p>
+            <p class="case-industry"><strong>{{ t('industry.cases.industryLabel') }}：</strong>{{ caseItem.industry }}</p>
             <div class="case-content">
-              <h4>AI法律助理使用场景</h4>
+              <h4>{{ t('industry.cases.scenarioTitle') }}</h4>
               <div class="use-case-text">
                 <ul class="bullet-points">
-                  <li>
-                    <strong>高效案例匹配：</strong> 律师可一键快速检索并精准匹配历史相似案例，节省大量人工查阅时间，显著提高办案效率。
-                  </li>
-                  <li>
-                    <strong>合同风险智能扫描与摘要生成：</strong> AI自动扫描合同文件，快速识别并提示潜在风险点，同时智能生成判决文书摘要，降低人工审阅出错率，提高法律风险控制水平。
-                  </li>
-                  <li>
-                    <strong>专业法律咨询支持：</strong> AI助理实时提供专业法律咨询建议，帮助律师更精准地分析案件和决策，有效提升客户满意度，强化律所竞争优势，吸引投资者关注。
+                  <li v-for="point in caseItem.points" :key="point.title">
+                    <strong>{{ point.title }}：</strong> {{ point.description }}
                   </li>
                 </ul>
               </div>
             </div>
           </div>
-
-          <div class="case-card">
-            <div class="case-header">
-              <div class="case-icon">
-                <i class="fas fa-chart-line"></i>
-              </div>
-              <h3 class="case-title">金融场景</h3>
-            </div>
-            <p class="case-industry"><strong>行业：</strong>金融行业（银行、证券、保险、信托等）</p>
-            <div class="case-content">
-              <h4>智能舆情系统使用场景</h4>
-              <div class="use-case-text">
-                <ul class="bullet-points">
-                    <li>
-                      <strong>实时多平台舆情监控：</strong> 全天候监测社交媒体、新闻网站及论坛的实时信息，第一时间捕获潜在危机事件，避免信息滞后导致品牌损害。
-                    </li>
-                    <li>
-                      <strong>AI深度分析与风险预警：</strong> 利用AI技术自动分类信息、进行情感分析并及时预警风险，确保公关团队迅速掌握事件动向与严重程度。
-                    </li>
-                    <li>
-                      <strong>异常事件即时推送与报告生成：</strong> 在异常情况发生时，系统立即推送详细的舆情分析报告，助力企业公关团队迅速制定精准的危机应对策略，遏制负面影响扩散，有效维护品牌形象，提升投资人及用户关注。
-                    </li>
-                  </ul>
-               </div>
-            </div>
-          </div>
-
-          <div class="case-card">
-            <div class="case-header">
-              <div class="case-icon">
-                <i class="fas fa-comment-dots"></i>
-              </div>
-              <h3 class="case-title">舆情场景</h3>
-            </div>
-            <p class="case-industry"><strong>行业：</strong>适用于所有对外部声誉、市场口碑高度关注的企业和机构</p>
-            <div class="case-content">
-              <h4>AI数据库助手使用场景</h4>
-              <div class="use-case-text">
-                  <ul class="bullet-points">
-                    <li>
-                      <strong>智能化多库统一管理：</strong> AI数据库助手支持MySQL、PostgreSQL、Oracle等多种数据库的无缝集成与统一管理，彻底打破数据孤岛，显著提升数据查询效率。
-                    </li>
-                    <li>
-                      <strong>自动SQL优化与查询生成：</strong>  数据分析师仅需输入业务需求，系统自动生成高效优化的SQL查询，快速获得准确分析结果，大幅缩短报表制作周期。
-                    </li>
-                    <li>
-                      <strong>AI驱动动态报表与实时同步：</strong> 系统智能生成交互式动态数据看板，并自动同步数据库结构，确保数据实时更新与一致性，全面提高企业决策速度和数据处理效率，有效节约成本，增强市场竞争力与投资吸引力。
-                    </li>
-                  </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
-      <!-- 我们的优势 -->
       <div v-if="activeTab === 'advantages'" class="content-section">
         <div class="section-intro">
-          <h2 class="section-title">我们的优势</h2>
+          <h2 class="section-title">{{ t('industry.advantages.title') }}</h2>
           <p class="section-description">
-            相较于传统方案和通用大模型，我们提供专业化、定制化的解决方案，能有效解决各行业特定场景的实际问题。
+            {{ t('industry.advantages.description') }}
           </p>
         </div>
 
         <div class="advantages-grid">
-          <div class="advantage-card">
+          <div class="advantage-card" v-for="item in advantageItems" :key="item.title">
             <div class="advantage-icon">
-              <i class="fas fa-database"></i>
+              <i :class="item.iconClass"></i>
             </div>
-            <h3>专业领域知识</h3>
-            <p>构建专属行业知识库，结合最新法规和专业信息，确保分析结果的专业性和可靠性</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon">
-              <i class="fas fa-shield-alt"></i>
-            </div>
-            <h3>数据安全保障</h3>
-            <p>提供私有化部署方案，保证敏感数据不出企业内网，满足各行业的合规要求</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon">
-              <i class="fas fa-rocket"></i>
-            </div>
-            <h3>高效率处理</h3>
-            <p>通过优化算法和专用模型，大幅提升处理速度，将耗时任务缩短至原来的1/10</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon">
-              <i class="fas fa-cogs"></i>
-            </div>
-            <h3>定制化方案</h3>
-            <p>根据企业特定业务场景定制解决方案，无缝融入现有工作流程，降低使用门槛</p>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
           </div>
         </div>
       </div>
 
-      <!-- 对比分析 -->
       <div v-if="activeTab === 'comparison'" class="content-section">
         <div class="section-intro">
-          <h2 class="section-title">对比分析</h2>
+          <h2 class="section-title">{{ t('industry.comparison.title') }}</h2>
           <p class="section-description">
-            我们的解决方案专为解决大模型在专业领域的局限性而设计，提供更精准、更安全、更高效的服务体验。
+            {{ t('industry.comparison.description') }}
           </p>
         </div>
 
         <div class="limitation-container">
-          <div class="limitation-card">
-            <h3 class="limitation-title">法律场景</h3>
+          <div class="limitation-card" v-for="item in comparisonItems" :key="item.title">
+            <h3 class="limitation-title">{{ item.title }}</h3>
             <div class="comparison-content">
               <div class="comparison-item problem">
-                <h4>通用大模型的局限性：</h4>
-                <p>大多数通用大模型虽然具备广泛知识，但在法律领域常因缺乏专业语料和案例训练，导致处理复杂法律文书、案例匹配及合同风险扫描时存在精准度不足、专业性欠缺的问题。</p>
+                <h4>{{ t('industry.comparison.problemTitle') }}</h4>
+                <p>{{ item.problem }}</p>
               </div>
               <div class="comparison-item solution">
-                <h4>我们的优势：</h4>
-                <p>我们的AI法律助理基于垂直法律领域数据深度训练，能够精准匹配相似案例、快速检测合同风险、智能提炼判决文书精华，并提供专业法律咨询，有效提升案件分析效率和决策质量。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="limitation-card">
-            <h3 class="limitation-title">金融场景</h3>
-            <div class="comparison-content">
-              <div class="comparison-item problem">
-                <h4>通用大模型的局限性：</h4>
-                <p>通用大模型无法进入舆情系统里面，难以快速准确地进行情感识别和风险预警，且在高并发监控场景下响应速度不足，难以满足企业对舆情实时监控的定制化需求。</p>
-              </div>
-              <div class="comparison-item solution">
-                <h4>我们的优势：</h4>
-                <p>我们的智能舆情系统专注于舆情数据的实时监控和深度分析，通过优化算法实现全网信息快速整合、情绪打分和多维预警，帮助企业及时捕捉危机苗头并迅速制定应对策略，保护品牌形象。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="limitation-card">
-            <h3 class="limitation-title">舆情场景</h3>
-            <div class="comparison-content">
-              <div class="comparison-item problem">
-                <h4>通用大模型的局限性：</h4>
-                <p>通用大模型在数据查询和报表生成方面，虽能处理一定规模数据，但面对多数据库异构环境、高并发查询及数据结构同步需求时，缺乏专门的SQL优化和跨库管理能力，容易导致效率低下和数据不一致问题。</p>
-              </div>
-              <div class="comparison-item solution">
-                <h4>我们的优势：</h4>
-                <p>我们的AI数据库助手专注于数据库领域，通过AI驱动自动生成优化SQL、支持10+数据库无缝管理、智能生成动态报表及数据结构自动同步，实现高效数据探索与实时更新，助力企业实现数据驱动决策。</p>
+                <h4>{{ t('industry.comparison.solutionTitle') }}</h4>
+                <p>{{ item.solution }}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="industry-cta">
+      <h3>{{ t('industry.cta.title') }}</h3>
+      <p>{{ t('industry.cta.description') }}</p>
+      <button type="button" class="cta-button" @click="goToContact">{{ t('industry.cta.button') }}</button>
     </div>
   </section>
 </template>
@@ -202,9 +96,25 @@ export default {
   name: 'IndustryUseCases',
   data() {
     return {
-      activeTab: 'cases'
+      activeTab: 'cases',
     };
-  }
+  },
+  computed: {
+    caseItems() {
+      return this.tm('industry.cases.items');
+    },
+    advantageItems() {
+      return this.tm('industry.advantages.items');
+    },
+    comparisonItems() {
+      return this.tm('industry.comparison.items');
+    },
+  },
+  methods: {
+    goToContact() {
+      this.$router.push({ path: '/contact', query: { section: 'contact-form' } });
+    },
+  },
 };
 </script>
 
@@ -218,7 +128,6 @@ export default {
   overflow-x: hidden;
 }
 
-/* Tab Navigation */
 .tab-navigation {
   display: flex;
   justify-content: center;
@@ -230,13 +139,11 @@ export default {
   content: '';
   position: absolute;
   bottom: 0;
-  left: -100vw;
-  right: -100vw;
+  left: -100%;
+  width: 300%;
   height: 1px;
   background-color: #e5e7eb;
   z-index: 1;
-  width: 300%;
-  left: -100%;
 }
 
 .tab {
@@ -247,6 +154,8 @@ export default {
   color: #666666;
   transition: all 0.3s;
   z-index: 2;
+  border: none;
+  background: transparent;
 }
 
 .tab.active {
@@ -269,7 +178,6 @@ export default {
   color: #333333;
 }
 
-/* Section Intro */
 .section-intro {
   text-align: center;
   margin-bottom: calc(3vw + 30px);
@@ -290,7 +198,6 @@ export default {
   text-align: left;
 }
 
-/* 案例卡片样式 */
 .case-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -309,7 +216,7 @@ export default {
   position: relative;
   border: 1px solid #f0f0f0;
   height: 100%;
-  min-height: clamp(450px, 55vh, 550px);
+  min-height: clamp(520px, 60vh, 660px);
 }
 
 .case-card:hover {
@@ -348,7 +255,7 @@ export default {
   margin: calc(1vw + 10px) 0;
   font-size: clamp(1.1rem, 1.6vw, 1.6rem);
   color: #666666;
-  text-align:left;
+  text-align: left;
 }
 
 .case-content {
@@ -368,21 +275,6 @@ export default {
   font-weight: 600;
 }
 
-.case-content ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-content ul {
-  font-size: 1.6rem;
-  color: #444444;
-  line-height: 1.5;
-  text-align: left;
-  letter-spacing: 0.02em;
-}
-
-/* 优势卡片样式 */
 .advantages-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -438,7 +330,6 @@ export default {
   font-size: clamp(1.3rem, 2vw, 2rem);
 }
 
-/* 对比分析样式 */
 .limitation-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -466,12 +357,10 @@ export default {
 
 .comparison-content {
   padding: calc(1.5vw + 15px);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: calc(1.5vw + 15px);
-  flex: 1;
   display: flex;
   flex-direction: column;
+  gap: calc(1.5vw + 15px);
+  flex: 1;
   text-align: left;
 }
 
@@ -527,7 +416,6 @@ export default {
   flex-direction: column;
 }
 
-/* Bullet Points */
 .bullet-points {
   list-style: none;
   padding: 0;
@@ -571,14 +459,50 @@ export default {
   font-size: clamp(1.1rem, 1.5vw, 1.5rem);
 }
 
-/* 响应式调整 */
+.industry-cta {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding: clamp(32px, 4vw, 44px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+  border: 1px solid #dce8fb;
+  text-align: center;
+}
+
+.industry-cta h3 {
+  margin: 0 0 12px;
+  font-size: clamp(2.4rem, 3vw, 3.4rem);
+  color: #0f172a;
+}
+
+.industry-cta p {
+  max-width: 720px;
+  margin: 0 auto 22px;
+  font-size: clamp(1.5rem, 1.8vw, 1.82rem);
+  line-height: 1.8;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cta-button {
+  min-width: 148px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3e74f8, #6a4df3);
+  color: #ffffff;
+  font-size: 1.58rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 @media (max-width: 1400px) {
   .case-container,
   .advantages-grid,
   .limitation-container {
     gap: calc(1.5vw + 10px);
   }
-  
+
   .case-card {
     min-height: clamp(400px, 50vh, 600px);
   }
@@ -591,15 +515,15 @@ export default {
     grid-template-columns: repeat(2, 1fr);
     gap: calc(2vw + 10px);
   }
-  
+
   .case-card {
     min-height: clamp(350px, 45vh, 550px);
   }
-  
+
   .tab-navigation {
     margin-bottom: calc(3vw + 20px);
   }
-  
+
   .section-intro {
     margin-bottom: calc(2.5vw + 25px);
   }
@@ -610,77 +534,41 @@ export default {
     padding: calc(0.8vw + 7px) calc(1.2vw + 10px);
     font-size: clamp(1.4rem, 1.8vw, 1.8rem);
   }
-  
+
   .section-title {
     font-size: clamp(2.2rem, 3.2vw, 3.2rem);
   }
-  
+
   .section-description {
     font-size: clamp(1.2rem, 1.8vw, 1.8rem);
   }
-  
+
   .case-container,
   .advantages-grid,
   .limitation-container {
     grid-template-columns: 1fr;
     gap: calc(1.5vw + 15px);
   }
-  
+
   .case-card {
     min-height: auto;
   }
-  
+
   .limitation-title {
     font-size: clamp(1.6rem, 2.4vw, 2.4rem);
     padding: calc(1vw + 10px);
   }
-  
+
   .comparison-item h4 {
     font-size: clamp(1.4rem, 2vw, 2rem);
   }
-  
+
   .comparison-item p {
     font-size: clamp(1.1rem, 1.6vw, 1.6rem);
   }
-  
+
   .advantage-card h3 {
     font-size: clamp(1.6rem, 2.2vw, 2.2rem);
-  }
-  
-  .advantage-card p {
-    font-size: clamp(1.2rem, 1.6vw, 1.6rem);
-  }
-}
-
-@media (max-width: 480px) {
-  .tab-navigation {
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: calc(2vw + 15px);
-  }
-  
-  .tab {
-    width: 100%;
-    text-align: left;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: clamp(1.2rem, 1.8vw, 1.8rem);
-  }
-  
-  .section-title {
-    font-size: clamp(2rem, 2.8vw, 2.8rem);
-  }
-  
-  .section-description {
-    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
-  }
-  
-  .case-title {
-    font-size: clamp(1.4rem, 2vw, 2rem);
-  }
-  
-  .bullet-points li,
-  .bullet-points li strong {
-    font-size: clamp(1rem, 1.3vw, 1.3rem);
   }
 }
 </style>

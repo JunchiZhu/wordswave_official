@@ -3,9 +3,9 @@
     <div class="ecosystem-wrapper">
       <!-- 标题与副标题 -->
       <div class="title-section">
-        <h2 class="section-title">广泛的生态兼容</h2>
+        <h2 class="section-title">{{ t('home.ecosystem.title') }}</h2>
         <div class="title-underline"></div>
-        <p class="subtitle">我们的平台支持多种数据源和云服务，为您打造全面的技术解决方案</p>
+        <p class="subtitle">{{ t('home.ecosystem.subtitle') }}</p>
       </div>
 
       <!-- 生态兼容区域 -->
@@ -14,15 +14,15 @@
           <div class="ecosystem-list">
             <div class="ecosystem-item">
               <div class="dot-icon"></div>
-              <p>支持多种数据源（数据库、数据仓库和数据湖）和文件类型（Excel、CSV、TSV、PDF、Word、PPT、URL、Markdown等）</p>
+              <p>{{ ecosystemItems[0] }}</p>
             </div>
             <div class="ecosystem-item">
               <div class="dot-icon"></div>
-              <p>支持跨多个云平台部署（AWS、Azure、Google Cloud、阿里云、腾讯云等）</p>
+              <p>{{ ecosystemItems[1] }}</p>
             </div>
             <div class="ecosystem-item">
               <div class="dot-icon"></div>
-              <p>兼容主流商业化、开源大模型</p>
+              <p>{{ ecosystemItems[2] }}</p>
             </div>
           </div>
         </div>
@@ -50,22 +50,22 @@
             </div>
           </div>
 
-          <!-- 云平台图标 - 从右到左 -->
+          <!-- 数据库图标 - 从右到左 -->
           <div class="icon-carousel-wrapper">
-            <div class="icon-carousel right-to-left" ref="cloudIconsTrack">
-              <div class="icon-carousel-inner" :style="{ transform: `translateX(${cloudIconsPosition}px)` }">
+            <div class="icon-carousel right-to-left" ref="databaseIconsTrack">
+              <div class="icon-carousel-inner" :style="{ transform: `translateX(${databaseIconsPosition}px)` }">
                 <!-- 复制同样的图标确保无缝循环 -->
-                <div v-for="(icon, index) in cloudPlatform" :key="`cloud-pre-${index}`" class="carousel-icon cloud-icon">
+                <div v-for="(icon, index) in databaseSupport" :key="`database-pre-${index}`" class="carousel-icon cloud-icon">
                   <img :src="icon.img" :alt="icon.name" />
                   <span class="icon-name">{{ icon.name }}</span>
                 </div>
                 <!-- 主要图标 -->
-                <div v-for="(icon, index) in cloudPlatform" :key="`cloud-${index}`" class="carousel-icon cloud-icon">
+                <div v-for="(icon, index) in databaseSupport" :key="`database-${index}`" class="carousel-icon cloud-icon">
                   <img :src="icon.img" :alt="icon.name" />
                   <span class="icon-name">{{ icon.name }}</span>
                 </div>
                 <!-- 复制同样的图标确保无缝循环 -->
-                <div v-for="(icon, index) in cloudPlatform" :key="`cloud-post-${index}`" class="carousel-icon cloud-icon">
+                <div v-for="(icon, index) in databaseSupport" :key="`database-post-${index}`" class="carousel-icon cloud-icon">
                   <img :src="icon.img" :alt="icon.name" />
                   <span class="icon-name">{{ icon.name }}</span>
                 </div>
@@ -119,7 +119,7 @@ export default {
   data() {
     return {
       fileIconsPosition: 0,
-      cloudIconsPosition: 0,
+      databaseIconsPosition: 0,
       modelIconsPosition: 0,
       fileSupport: [
         { img: require("@/assets/icons/file_types/excel_icon.png"), name: "Excel" },
@@ -131,13 +131,12 @@ export default {
         { img: require("@/assets/icons/file_types/json_icon.png"), name: "JSON" },
         { img: require("@/assets/icons/file_types/html_icon.png"), name: "HTML" },
       ],
-      cloudPlatform: [
-        { img: require("@/assets/icons/cloud_platforms/aws_icon.png"), name: "AWS" },
-        { img: require("@/assets/icons/cloud_platforms/azure_icon.png"), name: "Azure" },
-        { img: require("@/assets/icons/cloud_platforms/google_cloud_icon.png"), name: "Google Cloud" },
-        { img: require("@/assets/icons/cloud_platforms/oracle_cloud_icon.png"), name: "Oracle Cloud" },
-        { img: require("@/assets/icons/cloud_platforms/kubernetes_icon.png"), name: "Kubernetes" },
-        { img: require("@/assets/icons/cloud_platforms/digitalocean_icon.png"), name: "DigitalOcean" },
+      databaseSupport: [
+        { img: require("@/assets/icons/databases/mysql.png"), name: "MySQL" },
+        { img: require("@/assets/icons/databases/postgresql.png"), name: "PostgreSQL" },
+        { img: require("@/assets/icons/databases/mongodb.png"), name: "MongoDB" },
+        { img: require("@/assets/icons/databases/mariadb.png"), name: "MariaDB" },
+        { img: require("@/assets/icons/databases/sqlite.png"), name: "SQLite" },
       ],
       aiSupport: [
         { img: require("@/assets/icons/ai_models/deepseek_icon.png"), name: "Deepseek" },
@@ -148,29 +147,31 @@ export default {
       ]
     };
   },
+  computed: {
+    ecosystemItems() {
+      return this.tm('home.ecosystem.items');
+    },
+  },
   mounted() {
-    // 为了确保无缝滚动，我们需要等待DOM渲染完成后获取宽度
     this.$nextTick(() => {
       this.startCarousels();
     });
   },
   methods: {
     startCarousels() {
-      // 启动所有轮播图的滚动动画
       this.animateFileIcons();
-      this.animateCloudIcons();
+      this.animateDatabaseIcons();
       this.animateModelIcons();
     },
     
     animateFileIcons() {
-      const speed = 0.1; // 每毫秒移动的像素
-      const iconWidth = 140; // 图标宽度(包含margin)
+      const speed = 0.1;
+      const iconWidth = 140;
       const totalIcons = this.fileSupport.length;
       const totalWidth = iconWidth * totalIcons;
       
-      // 初始化位置
       if (this.fileIconsPosition === 0) {
-        this.fileIconsPosition = 0; // 从第一组开始
+        this.fileIconsPosition = 0;
       }
       
       let position = this.fileIconsPosition;
@@ -178,7 +179,6 @@ export default {
       const animate = () => {
         position -= speed;
         
-        // 当第一组完全移出视图，跳回开始位置
         if (Math.abs(position) >= totalWidth) {
           position = 0;
         }
@@ -190,28 +190,26 @@ export default {
       animate();
     },
     
-    animateCloudIcons() {
-      const speed = 0.1; // 稍微慢一点
-      const iconWidth = 140; // 图标宽度(包含margin)
-      const totalIcons = this.cloudPlatform.length;
+    animateDatabaseIcons() {
+      const speed = 0.1;
+      const iconWidth = 140;
+      const totalIcons = this.databaseSupport.length;
       const totalWidth = iconWidth * totalIcons;
       
-      // 设置初始位置在中间组图标的位置
-      if (this.cloudIconsPosition === 0) {
-        this.cloudIconsPosition = -totalWidth;
+      if (this.databaseIconsPosition === 0) {
+        this.databaseIconsPosition = -totalWidth;
       }
       
-      let position = this.cloudIconsPosition;
+      let position = this.databaseIconsPosition;
       
       const animate = () => {
-        position += speed; // 向右移动
+        position += speed;
         
-        // 当中间组完全移出视图，回到初始位置
         if (position >= 0) {
           position = -totalWidth;
         }
         
-        this.cloudIconsPosition = position;
+        this.databaseIconsPosition = position;
         requestAnimationFrame(animate);
       };
       
@@ -220,11 +218,10 @@ export default {
     
     animateModelIcons() {
       const speed = 0.1; 
-      const iconWidth = 140; // 图标宽度(包含margin)
+      const iconWidth = 140;
       const totalIcons = this.aiSupport.length;
       const totalWidth = iconWidth * totalIcons;
       
-      // 初始化位置
       if (this.modelIconsPosition === 0) {
         this.modelIconsPosition = 0;
       }
@@ -234,7 +231,6 @@ export default {
       const animate = () => {
         position -= speed;
         
-        // 当移动距离超过一组图标的宽度时，重置位置
         if (Math.abs(position) >= totalWidth) {
           position = 0;
         }
@@ -251,7 +247,7 @@ export default {
 
 <style scoped>
 .ecosystem-section {
-  background-color: #f0f7ff;
+  background-color: #ffffff;
   color: #333333;
   width: 100%;
   padding: calc(5vw + 50px) 3vw;
@@ -271,11 +267,11 @@ export default {
 }
 
 .section-title {
-  font-size: clamp(2rem, 3.5vw, 3.5rem);
-  font-weight: 300;
+  font-size: clamp(3.2rem, 4vw, 4.8rem);
+  font-weight: 800;
   margin-bottom: calc(1vw + 10px);
-  letter-spacing: 0.3rem;
-  color: #333333;
+  letter-spacing: -0.03em;
+  color: #0f172a;
   position: relative;
   display: inline-block;
 }
@@ -288,11 +284,12 @@ export default {
 }
 
 .subtitle {
-  font-size: clamp(1.2rem, 2vw, 2rem);
-  color: #666666;
+  font-size: clamp(1.55rem, 1.9vw, 2rem);
+  color: #64748b;
   max-width: min(94vw, 800px);
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.8;
+  font-weight: 600;
 }
 
 /* 生态兼容区域样式 */
@@ -301,7 +298,8 @@ export default {
   flex-direction: column;
   border-radius: clamp(8px, 1.6vw, 16px);
   padding: calc(2vw + 20px);
-  background-color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, #fbfdff 0%, #f4f8ff 100%);
+  border: 1px solid #e3ecfb;
   position: relative;
   overflow: hidden;
 }
